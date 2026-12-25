@@ -320,7 +320,7 @@ a:hover { color:#80d8ff; }
       card.appendChild(plat);
     }
     card.dataset.score = entry.score;
-    renderNeuron(c, entry);
+    try { renderNeuron(c, entry); } catch (e) {}
     c.style.cursor = 'pointer';
     c.addEventListener('click', function() { openLightbox(entry); });
     return card;

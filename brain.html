@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -16,8 +16,8 @@
     <a class="backBtn navGallery" href="/gallery.html">GALLERY</a>
     <a class="backBtn" href="/leaderboard.html">LEADERBOARD</a>
     <button class="backBtn" id="learnBtn" onclick="window._learnCards.open()">LEARN</button>
-    <button id="speciesBtn" onclick="window.HM.togglePanel('speciesPanel')" title="Species unlocked">S</button>
-    <button id="legendBtn" onclick="window.HM.togglePanel('legendPanel')" title="Neural populations">?</button>
+    <button id="speciesBtn" aria-label="Species unlocked" onclick="window.HM.togglePanel('speciesPanel')" title="Species unlocked">S</button>
+    <button id="legendBtn" aria-label="Neural populations" onclick="window.HM.togglePanel('legendPanel')" title="Neural populations">?</button>
   </div>
 </div>
 <div id="statsBar">
@@ -62,16 +62,16 @@
     <div id="learnCardInner">
       <div class="lc-header">
         <span class="lc-counter" id="lcCounter">1 / 7</span>
-        <button class="lc-close" onclick="window._learnCards.close()">&times;</button>
+        <button class="lc-close" aria-label="Close" onclick="window._learnCards.close()">&times;</button>
       </div>
       <div class="lc-canvas-wrap">
         <div class="lc-canvas-slider" id="lcCanvasSlider"></div>
       </div>
       <div class="lc-content-slider" id="lcContentSlider"></div>
       <div class="lc-nav">
-        <button class="lc-arrow" id="lcPrev" onclick="window._learnCards.prev()">&#9664;</button>
+        <button class="lc-arrow" id="lcPrev" aria-label="Previous card" onclick="window._learnCards.prev()">&#9664;</button>
         <div class="lc-dots" id="lcDots"></div>
-        <button class="lc-arrow" id="lcNext" onclick="window._learnCards.next()">&#9654;</button>
+        <button class="lc-arrow" id="lcNext" aria-label="Next card" onclick="window._learnCards.next()">&#9654;</button>
       </div>
     </div>
   </div>

@@ -361,7 +361,7 @@ function runGame() {
     'sb_publishable_uvng-9IdwolvuiCG9pQTIQ_1gyaKOVH'
   );
   var playerName = localStorage.getItem('neuron_name') || '';
-  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
   var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || ('ontouchstart' in window && window.innerWidth < 900);
   var platform = isMobile ? 'mobile' : 'desktop';
 
@@ -485,7 +485,7 @@ function runGame() {
       html += '<tr' + (isYou ? ' class="lbYou" id="lbYouRow"' : '') + '>';
       html += '<td>' + rankText + '</td>';
       html += '<td class="lbName">' + esc(rows[i].name) + '</td>';
-      html += '<td class="lbScore">' + rows[i].score + '</td>';
+      html += '<td class="lbScore">' + esc(rows[i].score) + '</td>';
       html += '</tr>';
     }
     html += '</table>';
@@ -2558,7 +2558,7 @@ function runGame() {
             '<span class="lbAtTrophy">\uD83C\uDFC6</span>' +
             '<span class="lbAtLabel">ALL-TIME BEST</span>' +
             '<span class="lbAtName">' + esc(top.name) + '</span>' +
-            '<span class="lbAtScore">' + top.score + '</span>' +
+            '<span class="lbAtScore">' + esc(top.score) + '</span>' +
           '</div>';
         } else if (bar) {
           bar.innerHTML = '';

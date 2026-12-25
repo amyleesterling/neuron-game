@@ -23,15 +23,21 @@ HM.buildEdges = function() {
   var edgeSet = {};
   function edgeKey(a, b) { return Math.min(a, b) + '-' + Math.max(a, b); }
 
+  // Each outside node remembers its nearest tree node, so a round is O(n) instead of O(n^2)
+  var nearDist = new Array(n), nearFrom = new Array(n);
+  for (var j0 = 1; j0 < n; j0++) { nearDist[j0] = dist(nodes[0], nodes[j0]); nearFrom[j0] = 0; }
+
   while (mstCount < n) {
     var bestDist = Infinity, bestI = -1, bestJ = -1;
-    for (var i = 0; i < n; i++) {
-      if (!inMST[i]) continue;
-      for (var j = 0; j < n; j++) {
-        if (inMST[j]) continue;
-        var d = dist(nodes[i], nodes[j]);
-        if (d < bestDist) { bestDist = d; bestI = i; bestJ = j; }
-      }
+    for (var j = 0; j < n; j++) {
+      if (inMST[j]) continue;
+      if (nearDist[j] < bestDist) { bestDist = nearDist[j]; bestI = nearFrom[j]; bestJ = j; }
+    }
+    if (bestJ < 0) break; // no finite distance left (bad coordinates): stop instead of looping forever
+    for (var u = 0; u < n; u++) {
+      if (inMST[u] || u === bestJ) continue;
+      var du = dist(nodes[bestJ], nodes[u]);
+      if (du < nearDist[u]) { nearDist[u] = du; nearFrom[u] = bestJ; }
     }
     if (bestJ >= 0) {
       inMST[bestJ] = true;

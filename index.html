@@ -355,8 +355,15 @@ window.addEventListener('load', function() {
 
 function runGame() {
 
+  // If the Supabase SDK did not load (offline app, blocked CDN) the game must still start: use a
+  // client whose queries all resolve with an error, which every caller below already handles.
+  function offlineClient() {
+    var q = { then: function(ok, fail) { return Promise.resolve({data: null, error: {message: 'offline'}, count: null}).then(ok, fail); } };
+    ['from', 'select', 'insert', 'order', 'limit', 'gt', 'gte', 'eq', 'or'].forEach(function(m) { q[m] = function() { return q; }; });
+    return q;
+  }
   // Supabase leaderboard (new project with country_code support)
-  var sb = window.supabase.createClient(
+  var sb = !(window.supabase && window.supabase.createClient) ? offlineClient() : window.supabase.createClient(
     'https://amyxocqdfcaeieerqllv.supabase.co',
     'sb_publishable_uvng-9IdwolvuiCG9pQTIQ_1gyaKOVH'
   );

@@ -23,7 +23,12 @@
     fxCanvas.width = HM.W; fxCanvas.height = HM.H;
   }
   resize();
-  window.addEventListener('resize', function() { resize(); if (HM.nodes.length) { HM.layoutAndRender(); } });
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    // A drag-resize fires many events; re-run the full layout once, after they stop
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() { resize(); if (HM.nodes.length) { HM.layoutAndRender(); } }, 150);
+  });
 
   // ── Data ──
   HM.nodes = [];

@@ -489,8 +489,13 @@ a:hover { color:#80d8ff; }
 (function() {
   var audioCtx = null;
   var muted = localStorage.getItem('neuron_muted') === '1';
-  var muteBtn = document.getElementById('galleryMuteBtn');
-  if (muteBtn) muteBtn.textContent = muted ? '🔇' : '🔊';
+  var muteBtn = null;
+  function syncMuteBtn() {
+    if (!muteBtn) muteBtn = document.getElementById('galleryMuteBtn'); // the button is declared after this script
+    if (muteBtn) muteBtn.textContent = muted ? '🔇' : '🔊';
+  }
+  syncMuteBtn();
+  document.addEventListener('DOMContentLoaded', syncMuteBtn);
 
   function ensure() { if (!audioCtx) try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
 
@@ -513,7 +518,7 @@ a:hover { color:#80d8ff; }
   window.toggleGalleryMute = function() {
     muted = !muted;
     localStorage.setItem('neuron_muted', muted ? '1' : '0');
-    if (muteBtn) muteBtn.textContent = muted ? '🔇' : '🔊';
+    syncMuteBtn();
   };
 })();
 </script>

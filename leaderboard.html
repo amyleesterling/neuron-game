@@ -480,8 +480,13 @@ html, body { width:100%; height:100%; background:#000; overflow:hidden; font-fam
 (function() {
   var audioCtx = null;
   var muted = localStorage.getItem('neuron_muted') === '1';
-  var muteBtn = document.getElementById('lbMuteBtn');
-  if (muteBtn) muteBtn.textContent = muted ? '🔇' : '🔊';
+  var muteBtn = null;
+  function syncMuteBtn() {
+    if (!muteBtn) muteBtn = document.getElementById('lbMuteBtn'); // the button is declared after this script
+    if (muteBtn) muteBtn.textContent = muted ? '🔇' : '🔊';
+  }
+  syncMuteBtn();
+  document.addEventListener('DOMContentLoaded', syncMuteBtn);
 
   function ensure() { if (!audioCtx) try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} }
 
@@ -504,7 +509,7 @@ html, body { width:100%; height:100%; background:#000; overflow:hidden; font-fam
   window.toggleLbMute = function() {
     muted = !muted;
     localStorage.setItem('neuron_muted', muted ? '1' : '0');
-    if (muteBtn) muteBtn.textContent = muted ? '🔇' : '🔊';
+    syncMuteBtn();
   };
 })();
 </script>

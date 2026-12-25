@@ -672,6 +672,7 @@ function runGame() {
   var lives = 2;
   var isHurt = false;
   var hurtTimer = 0;
+  var gameGen = 0; // bumped by initGame so timers from a previous game can tell they are stale
   var lastTS = 0;
   var particles = [];
   var frozenBranches = [];
@@ -1368,6 +1369,7 @@ function runGame() {
   function worldY(gy) { return gy * CELL + CELL / 2; }
 
   function initGame() {
+    gameGen++;
     score = 0; gallerySaved = false; nextBonusAt = BONUS_LIFE_THRESHOLD;
     inputLog = []; gameStartTime = Date.now(); totalSteps = 0;
     sessionId = Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -1873,7 +1875,9 @@ function runGame() {
       hurtTimer = 0;
       hasPend = false;
       refreshHUD();
+      var hurtGen = gameGen;
       setTimeout(function() {
+        if (hurtGen !== gameGen) return; // a new game started during the pause
         isHurt = false;
         spawnBranch();
         activeIdx = branches.length - 1;

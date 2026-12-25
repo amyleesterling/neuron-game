@@ -196,7 +196,7 @@
       }
       document.getElementById('ttDate').textContent = formatDate(nd.data.created_at);
       var cc = nd.data.country_code;
-      document.getElementById('ttFlag').innerHTML = cc ? '<img src="https://flagcdn.com/w20/' + cc.toLowerCase() + '.png" style="height:10px;vertical-align:middle;margin-right:4px;">' : '';
+      document.getElementById('ttFlag').innerHTML = (cc && /^[A-Za-z]{2}$/.test(cc)) ? '<img src="https://flagcdn.com/w20/' + cc.toLowerCase() + '.png" style="height:10px;vertical-align:middle;margin-right:4px;">' : '';
       tooltip.style.display = 'block';
       var tx = mouseX + 16, ty = mouseY + 16;
       if (tx + 220 > HM.W) tx = mouseX - 230;

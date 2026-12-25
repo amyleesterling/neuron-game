@@ -674,6 +674,7 @@ function runGame() {
   var hurtTimer = 0;
   var gameGen = 0; // bumped by initGame so timers from a previous game can tell they are stale
   var lastTS = 0;
+  var frameScale = 1; // elapsed frame time relative to a 60 Hz frame
   var particles = [];
   var frozenBranches = [];
   var frozenDots = [];
@@ -2274,6 +2275,7 @@ function runGame() {
     fwCanvas.height = window.innerHeight;
     fwCanvas.style.display = 'block';
     fwCtx = fwCanvas.getContext('2d');
+    var fwWasActive = fwActive;
     fwRockets = []; fwParts = []; fwActive = true;
     fwStart = performance.now();
     var cols = ['79,195,247', '255,107,157', '255,229,102', '180,130,255'];
@@ -2281,7 +2283,7 @@ function runGame() {
     for (var i = 0; i < 10; i++) {
       fwSched.push({ t: i * 400 + Math.random() * 200, x: fwCanvas.width * (0.12 + Math.random() * 0.76), col: cols[i % 4] });
     }
-    requestAnimationFrame(fwLoop);
+    if (!fwWasActive) requestAnimationFrame(fwLoop);
   }
 
   function fwLoop() {
@@ -2454,7 +2456,7 @@ function runGame() {
     refreshMonetizationState();
     particlesActive = false;
     // Track cumulative synapses
-    var cs = parseInt(localStorage.getItem('neuron_total_synapses') || '0', 10) + score;
+    var cs = (parseInt(localStorage.getItem('neuron_total_synapses') || '0', 10) || 0) + score;
     localStorage.setItem('neuron_total_synapses', cs);
     var prevBestStr = localStorage.getItem('neuron_best_score');
     var isNewHighScore = false;
@@ -2462,7 +2464,7 @@ function runGame() {
       // First game with this feature — seed baseline, no celebration
       if (score > 0) localStorage.setItem('neuron_best_score', String(score));
     } else {
-      var prevBest = parseInt(prevBestStr, 10);
+      var prevBest = parseInt(prevBestStr, 10) || 0;
       isNewHighScore = score > 0 && score > prevBest;
       if (isNewHighScore) localStorage.setItem('neuron_best_score', String(score));
     }
@@ -2962,7 +2964,7 @@ function runGame() {
       sfx('start');
       if (bgmStarted && bgmGain && !audioMuted) bgmGain.gain.setTargetAtTime(0.5, audioCtx.currentTime, 0.3);
       else startBGM();
-      var gc = parseInt(localStorage.getItem('neuron_games_played') || '0', 10) + 1;
+      var gc = (parseInt(localStorage.getItem('neuron_games_played') || '0', 10) || 0) + 1;
       localStorage.setItem('neuron_games_played', gc);
       initGame();
     } catch(e) {
@@ -3152,7 +3154,7 @@ function runGame() {
     var si, sig, path, n, pos, idx, frac, ax2, ay, bx2, by2, sx2, sy2, inAx;
     for (si = signals.length - 1; si >= 0; si--) {
       sig = signals[si];
-      sig.t += sig.spd;
+      sig.t += sig.spd * frameScale;
       if (sig.t >= 1) {
         if (sig.onDone) sig.onDone();
         signals.splice(si, 1);
@@ -3237,6 +3239,7 @@ function runGame() {
       if (!lastTS) lastTS = ts;
       var dt = ts - lastTS; if (dt > 100) dt = 100;
       lastTS = ts;
+      frameScale = dt / (1000 / 60);
       drawFrame(ts);
       if (gState === 'menu' && isDemo) {
         if (score >= 8) demoInit();

@@ -290,7 +290,10 @@ HM.initNetwork = function(data, totalNeuronCount) {
   // Prerender mini neurons
   if (!HM.isMobile) {
     for (var i = 0; i < nodes.length; i++) {
-      nodes[i].prerender = HM.prerenderNeuron(nodes[i].data, Math.round(nodes[i].radius * 5));
+      // Shapes are player-submitted JSON: one malformed row must not stop the whole network loading
+      try {
+        nodes[i].prerender = HM.prerenderNeuron(nodes[i].data, Math.round(nodes[i].radius * 5));
+      } catch (e) { nodes[i].prerender = null; }
     }
   }
 

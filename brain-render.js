@@ -346,7 +346,11 @@ HM.startAutoFire = function() {
 // ── Animation loop ──
 HM.maxEdgeWeight = 1;
 
-HM.animLoop = function() {
+HM.animLoop = function(ts) {
+  // Two callers can each start a loop (network init, closing the learn cards); callbacks in one
+  // frame share a timestamp, so a second chain is dropped here instead of doubling the speed
+  if (ts !== undefined && ts === HM._animTs) return;
+  HM._animTs = ts;
   var nodes = HM.nodes, edges = HM.edges, fires = HM.fires, signals = HM.signals;
   var fxCtx = HM.fxCtx;
   var W = HM.W, H = HM.H;
